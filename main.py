@@ -16,6 +16,13 @@ app = FastAPI(
     version="6.0.0"
 )
 
+app = FastAPI(
+    title="CloudShort AI & Geo-Shield API",
+    description="Chmurowy mikroserwis URL z autoryzacją, AI Anti-DDoS oraz Geo-Fencing.",
+    version="6.0.0",
+    swagger_favicon_url="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M32 4 L56 14 V32 C56 47 45 57 32 61 C19 57 8 47 8 32 V14 Z' fill='%236366f1'/><path d='M24 33 L30 39 L42 25' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>"
+)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
