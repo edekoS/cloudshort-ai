@@ -9,18 +9,21 @@ import random
 import hashlib
 from datetime import datetime
 
-app = FastAPI(
-    title="CloudShort AI & Geo-Shield API",
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%236366f1'/><stop offset='100%25' stop-color='%230ea5e9'/></linearGradient></defs><path d='M32 4 L56 14 V32 C56 47 45 57 32 61 C19 57 8 47 8 32 V14 Z' fill='url(%23g)'/><path d='M24 33 L30 39 L42 25' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
-    description="Chmurowy mikroserwis URL z autoryzacją, AI Anti-DDoS oraz Geo-Fencing.",
-    version="6.0.0"
+FAVICON_SVG = (
+    "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
+    "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"
+    "<stop offset='0%25' stop-color='%236366f1'/><stop offset='100%25' stop-color='%230ea5e9'/>"
+    "</linearGradient></defs>"
+    "<path d='M32 4 L56 14 V32 C56 47 45 57 32 61 C19 57 8 47 8 32 V14 Z' fill='url(%23g)'/>"
+    "<path d='M24 33 L30 39 L42 25' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/>"
+    "</svg>"
 )
 
 app = FastAPI(
     title="CloudShort AI & Geo-Shield API",
     description="Chmurowy mikroserwis URL z autoryzacją, AI Anti-DDoS oraz Geo-Fencing.",
-    version="6.0.0",
-    swagger_favicon_url="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M32 4 L56 14 V32 C56 47 45 57 32 61 C19 57 8 47 8 32 V14 Z' fill='%236366f1'/><path d='M24 33 L30 39 L42 25' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>"
+    version="6.1.0",
+    swagger_favicon_url=FAVICON_SVG
 )
 
 app.add_middleware(
@@ -77,6 +80,7 @@ def render_block_page(title: str, badge: str, code_status: str, subtitle: str, d
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{title} | CloudShort Shield</title>
+        <link rel="icon" type="image/svg+xml" href="{FAVICON_SVG}">
         <script src="https://cdn.tailwindcss.com"></script>
         <style>
             body {{
@@ -228,7 +232,6 @@ class LinkRepository:
                     created_at TEXT NOT NULL
                 );
             """)
-            # Migracja kolumny avatar dla istniejących baz
             try:
                 conn.execute("ALTER TABLE users ADD COLUMN avatar TEXT DEFAULT '👨‍💻';")
             except sqlite3.OperationalError:
