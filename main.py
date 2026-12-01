@@ -22,8 +22,7 @@ FAVICON_SVG = (
 app = FastAPI(
     title="CloudShort AI & Geo-Shield API",
     description="Chmurowy mikroserwis URL z autoryzacją, AI Anti-DDoS oraz Geo-Fencing.",
-    version="6.1.0",
-    swagger_favicon_url=FAVICON_SVG
+    version="6.1.0"
 )
 
 app.add_middleware(
