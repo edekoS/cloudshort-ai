@@ -32,10 +32,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# ==========================================
 # MODELE DANYCH (DTO / Entity)
-# ==========================================
 class AuthDTO(BaseModel):
     username: str
     password: str
@@ -68,10 +65,8 @@ class LinkEntity(BaseModel):
     ai_risk_score: int
     threat_reason: Optional[str]
 
-
-# ==========================================
 # SZABLONY STRON BLOKADY (HTML UI)
-# ==========================================
+
 def render_block_page(title: str, badge: str, code_status: str, subtitle: str, details: str, accent_color: str, icon: str) -> str:
     return f"""
     <!DOCTYPE html>
@@ -126,10 +121,8 @@ def render_block_page(title: str, badge: str, code_status: str, subtitle: str, d
     </html>
     """
 
-
-# ==========================================
 # INNOWACJA 1: AISecurityEngine (AI Anti-DDoS)
-# ==========================================
+
 class AISecurityEngine:
     def __init__(self, flood_window_sec: int = 10, max_clicks_in_window: int = 5):
         self.flood_window_sec = flood_window_sec
@@ -177,10 +170,8 @@ class AISecurityEngine:
             "reason": " | ".join(reasons) if reasons else "Ruch bezpieczny"
         }
 
-
-# ==========================================
 # INNOWACJA 2: GeoSecurityEngine (Geo-Fencing)
-# ==========================================
+
 class GeoSecurityEngine:
     COUNTRY_NAMES = {
         "PL": "Polska 🇵🇱",
@@ -206,10 +197,8 @@ class GeoSecurityEngine:
         blocked_list = [c.strip().upper() for c in blocked_countries_csv.split(",") if c.strip()]
         return country_code.upper() in blocked_list
 
-
-# ==========================================
 # WARSTWA DANYCH: LinkRepository
-# ==========================================
+
 class LinkRepository:
     def __init__(self, db_name: str = "links.db"):
         self.db_name = db_name
@@ -370,10 +359,8 @@ class LinkRepository:
             cursor = conn.execute("DELETE FROM links WHERE short_code = ? AND owner_username = ?", (code, owner))
             return cursor.rowcount > 0
 
-
-# ==========================================
 # WARSTWA LOGIKI BIZNESOWEJ: LinkService
-# ==========================================
+
 class LinkService:
     def __init__(self, repo: LinkRepository, ai_engine: AISecurityEngine, geo_engine: GeoSecurityEngine):
         self.repo = repo
@@ -443,10 +430,8 @@ geo_engine = GeoSecurityEngine()
 repository = LinkRepository()
 service = LinkService(repository, ai_engine, geo_engine)
 
-
-# ==========================================
 # ENDPOINTY API
-# ==========================================
+
 @app.get("/", include_in_schema=False)
 def serve_dashboard():
     return FileResponse("index.html")
